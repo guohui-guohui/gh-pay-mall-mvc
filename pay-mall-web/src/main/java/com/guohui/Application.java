@@ -1,8 +1,9 @@
 package com.guohui;
 
+import org.springframework.beans.factory.annotation.Configurable;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
-import org.springframework.context.annotation.Configuration;
+import org.springframework.scheduling.annotation.EnableScheduling;
 
 /**
  * @Author: GuoHuI
@@ -11,9 +12,14 @@ import org.springframework.context.annotation.Configuration;
  * @Description: 启动类
  **/
 @SpringBootApplication
-@Configuration
+@Configurable
+@EnableScheduling
 public class Application {
     public static void main(String[] args) {
-        SpringApplication.run(Application.class, args);
+        try {
+            SpringApplication.run(Application.class, args);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 }

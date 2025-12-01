@@ -1,5 +1,5 @@
 server:
-  port: 8081
+  port: 8080
   tomcat:
     max-connections: 20
     threads:
@@ -7,8 +7,59 @@ server:
       min-spare: 10
     accept-count: 10
 
+# 微信公众号对接
+weixin:
+  config:
+    originalid: gh_580f82dbe51d
+    token: guohui
+    app-id: wx8738fd91001285b3
+    app-secret: 3a6b312812ec4b426cfc4ba54448a064
+    template_id: n2i3B8Y8a8gNYHyYY9FP8f54vKuP-_YU3RVI2VTH5Sg
+
+# 支付宝支付 - 沙箱 https://opendocs.alipay.com/common/02kkv7
+alipay:
+  enabled: true
+  app_id: 9021000157696955
+  merchant_private_key: MIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQCYbIpy+QGQR2tGjkpQOfyaLiFRn+bcVF9vnUqAKGvjUQxLV1RmDs3tVCXP4vzZnHB5DCKdCaWgnXW30weO2Ptk3CopunEt/6Bim7cqiIdc6v1UBIIJnQdc/VnNDFH/nH2bhq50qFc5UorTyJI5uKWW+dpbN4Nbj24XAPzMTcCx89h6mlcI70tUaz1QcsneIiRvVwvgUNMCqS/3IEUFpvd9ZMVYihuOSyqH1yYTwfUn6Olwng3jeZjspGRl4qskzw4+Abr2rxpCuLV2gUtzf7S3j4tgkoTnGFmZYZFMxHJ8ezETYlpLKKeC2ejwAG2h6uqibRV1xPMhLG3Dc7B3bmrTAgMBAAECggEAZ4bpbnfkcPuhSFXi8aTBBnOom8kww5vnCmdaL7vEs6vb3txc7cjGY5kQ6acxuBhCaGUuqVzhCzuHtih2bLbB4VqMpLUGpIiIhhFfklsTHbBaChPZwu/ODYHi2ZuxohzHT7hli8S/IacHthr3/o6EogvoHKaS6MB9tNAt5BI3fGWnGtI2XdFjCXfmsozxAFixo++v6s2SllCBqMECUeSzxx5Qq20dOly8p9vm6uHbsq3c1tjwPRRYwrRRYGbX8QpJ8oD9t0/trmKOeS5DLFlotl0AyBpgKR4yb39uWZ6AW+0EGmgvjusXidOZco0uCiX8+alJDLhpsJmNo0fZgTJtEQKBgQDVEbLwKsYHPM2W2M46f4pCS/OR9Ir4BETlozjQiyXjZHO6OlpGnB2SJJsPTyZukH0pvsF5mLlj8XxR0KB21svf/QUXhRKXISItCQRFBDe/U6iSBGcC+Z+pUbjhlCDfjtSzvRYqhK/cUszjB+DCdl/3U+nO7XEJnLhq/OIFACQQGwKBgQC3IrWl0cq8SqtAL8pQIloa1EkhlLE05toS2FlJYslTedSPLr1l2UUpzS8/eclgTCEwLVEP6Bqk9gUz+cgFBQYFlUOm8cnwwG1VKGs5LdvQYJXh3y991fKABKi3ToOkz9cQP0wT2lsDALxMdHh8VLzqXxeAQygC7nrF1nB4QfXrqQKBgHbB1qpmLNn72dsqHEgerkEldCz10D9Modocj54s8IE9jANQYuDYQuMh5As0YoddoWWTHONZbHt4LYKsdcPHFPtTW3MwiJwTq6jOTcLqBuhtCJfaPFA8MfF9yz5wAaKZSZSk36XzLtHulKQ1z+CTegmwi7D6RvbEk0WOjaub2H3hAoGACOfcM4MfO8bZyxZH3Vu+S/20zLhBYdQ0GKSCuwndxnxvNMNOHIzTSzQaLxkKDO/G0WPyxDZCTXFVUXC9JFlZMJ5Qmua5Lkb9Sh3cEPzE6r43q7NByPnFgCo51igwSKx+xeB+H50Hvf6kKYekcE9inHchWnBpmrLkL4i9EWwLvHkCgYBUqOD2SNpFds677i9u+HJiJZl6ZnEA8eF183hUypL922AL5MbA83fEr4SkyJaw5wdNRqnb1GZU28VVcPt+7atjJlMb8JrJ4MdjUHCquVU7HesI9/oyh969yfCjLEEhBCfJN6ge6wuxK4b/Q5hXu7LRmdKmgkh90H/T41fcaH3NAA==
+  alipay_public_key: MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwON/jFtJqQF9LMOQUUn1Im1OPUvbtCCHZVJBH/r2ldzdptIsXlCnk9OrQ8ZMQGMV3D4KWUehWEyIy21jp5Qq252U8pv8xnzKLhACDzB4b/3TDmETtFISQK5P/p1U3ug1aMFXMfIUeo+fbMHBeqJGzkvlDLAL6pzu/zvAZwGYJUUVeA/z0soDBuV0DaPb2LxGBRojDMbuiqMmioZpn02OkxyN11okz2+bfFBfVJ1GsSJ2ipuFc2nk1zr/1DV2rPEOhNVi4rn2MQrUwl7JiWFiCdbT/RXGv9R80s3RwvI+CHcK5AFHG6H5/qjczFS648tOURg/L4LiI5e/KzNgoUR/HQIDAQAB
+  notify_url: http://guohui.natapp1.cc/api/v1/alipay/alipay_notify_url
+  return_url: https://gaga.plus
+  gatewayUrl: https://openapi-sandbox.dl.alipaydev.com/gateway.do
+
 # 日志
 logging:
   level:
     root: info
   config: classpath:logback-spring.xml
+
+# 数据源
+spring:
+  datasource:
+    username: root
+    password: 123456
+    url: jdbc:mysql://111.228.51.158:13306/gh-pay-mall?useUnicode=true&characterEncoding=utf8&autoReconnect=true&zeroDateTimeBehavior=convertToNull&serverTimezone=Asia/Shanghai&useSSL=true
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    initialSize: 5
+    minIdle: 5
+    maxActive: 20
+    maxWait: 60000
+    timeBetweenEvictionRunsMillis: 60000
+    validationQuery: SELECT 1
+    testWhileIdle: true
+    testOnBorrow: false
+    testOnReturn: false
+    poolPreparedStatements: true
+    maxPoolPreparedStatementPerConnectionSize: 20
+    filters: stat
+
+mybatis:
+  mapper-locations: classpath:mybatis/mapper/*.xml
+  config-location: classpath:mybatis/config/mybatis-config.xml
+
+# redis
+redis:
+  host: 111.228.51.158
+  port: 6379
+  password: 123456
+  timeout: 1000
+  database: 1

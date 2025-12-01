@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.guohui.dao.IOrderDao">
+    <resultMap id="resultMap" type="com.guohui.domain.po.PayOrder">
+        <id column="ID" property="id"/>
+        <result column="USER_ID" property="userId"/>
+        <result column="PRODUCT_ID" property="productId"/>
+        <result column="PRODUCT_NAME" property="productName"/>
+        <result column="ORDER_ID" property="orderId"/>
+        <result column="ORDER_TIME" property="orderTime"/>
+        <result column="TOTAL_AMOUNT" property="totalAmount"/>
+        <result column="STATUS" property="status"/>
+        <result column="PAY_URL" property="payUrl"/>
+        <result column="PAY_TIME" property="payTime"/>
+        <result column="CREATE_TIME" property="createTime"/>
+        <result column="UPDATE_TIME" property="updateTime"/>
+    </resultMap>
+
+    <sql id="baseSelectFields">
+        PO.ID,
+        PO.USER_ID,
+        PO.PRODUCT_ID,
+        PO.PRODUCT_NAME,
+        PO.ORDER_ID,
+        PO.ORDER_TIME,
+        PO.TOTAL_AMOUNT,
+        PO.STATUS,
+        PO.PAY_URL,
+        PO.PAY_TIME,
+        PO.CREATE_TIME,
+        PO.UPDATE_TIME
+    </sql>
+
+    <select id="selectById" resultMap="resultMap">
+        SELECT <include refid="baseSelectFields"/>
+        FROM pay_order PO
+        WHERE ID = #{id}
+    </select>
+
+    <update id="update">
+        UPDATE pay_order PO
+        <set>
+            <if test="userId != null">
+                PO.USER_ID = #{userId},
+            </if>
+            <if test="productId != null">
+                PO.PRODUCT_ID = #{productId},
+            </if>
+            <if test="productName != null">
+                PO.PRODUCT_NAME = #{productName},
+            </if>
+            <if test="orderId != null">
+                PO.ORDER_ID = #{orderId},
+            </if>
+        </set>
+    </update>
+    <update id="updateOrderPayInfo" parameterType="com.guohui.domain.po.PayOrder">
+        UPDATE pay_order PO
+        SET
+            PO.PAY_URL = #{payUrl},
+            PO.STATUS = #{status},
+            PO.UPDATE_TIME = now()
+        WHERE PO.order_id = #{orderId}
+    </update>
+
+    <update id="changeOrderPaySuccess" parameterType="com.guohui.domain.po.PayOrder">
+        update pay_order set status = #{status}, pay_time = now(), update_time = now()
+        where order_id = #{orderId}
+    </update>
+
+    <select id="queryUnpayOrder" resultMap="resultMap">
+        SELECT <include refid="baseSelectFields"/>
+        FROM pay_order PO
+        WHERE USER_ID = #{userId} AND PRODUCT_ID = #{productId}
+        ORDER BY ID DESC
+        LIMIT 1
+    </select>
+
+    <insert id="insert" parameterType="com.guohui.domain.po.PayOrder">
+        INSERT INTO pay_order(USER_ID, PRODUCT_ID, PRODUCT_NAME, ORDER_ID, ORDER_TIME, TOTAL_AMOUNT, STATUS, CREATE_TIME, UPDATE_TIME)
+        VALUES (#{userId}, #{productId}, #{productName}, #{orderId}, #{orderTime}, #{totalAmount}, #{status}, now(), now())
+    </insert>
+
+    <update id="changeOrderClose" parameterType="java.lang.String">
+        update pay_order set status = 'CLOSE', pay_time = now(), update_time = now()
+        where order_id = #{orderId}
+    </update>
+
+    <select id="queryTimeoutCloseOrderList" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT order_id as orderId FROM pay_order
+        WHERE status = 'PAY_WAIT' AND NOW() >= order_time + INTERVAL 30 MINUTE
+        ORDER BY id ASC
+        LIMIT 50
+    </select>
+
+    <select id="queryNoPayNotifyOrder" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT order_id as orderId FROM pay_order
+        WHERE status = 'PAY_WAIT' AND NOW() >= order_time + INTERVAL 1 MINUTE
+        ORDER BY id ASC
+        LIMIT 10
+    </select>
+</mapper>
